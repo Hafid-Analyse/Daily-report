@@ -9,7 +9,7 @@
  * عند تحديث أي ملف في GitHub: غيّر رقم VERSION أدناه ليُجبر الأجهزة على تحميل الجديد.
  */
 
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE_NAME = 'daily-report-' + VERSION;
 
 const SHELL_FILES = [

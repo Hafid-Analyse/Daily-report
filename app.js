@@ -501,14 +501,17 @@
         buttonClass = 'income-customer-btn income-name';
       }
 
+      // السطر الأول: اسم الزبون بعرض كامل (+ حقل الاسم اليدوي عند "زبون آخر")
+      // السطر الثاني: المبلغ + "د.ج" + زر الحذف (بالترتيب من اليمين لليسار)
       return `
         <div class="income-entry" data-row-id="${row.id}">
+          <button type="button" class="${buttonClass}">${buttonText}</button>
+          ${isOther ? `<input type="text" class="income-other-name" placeholder="اكتب اسم الزبون" value="${row.name}">` : ''}
           <div class="income-row">
-            <button type="button" class="${buttonClass}">${buttonText}</button>
+            <span class="income-currency">د.ج</span>
             <input type="number" class="income-amount" placeholder="المبلغ" value="${row.amount}">
             <button type="button" class="row-delete">×</button>
           </div>
-          ${isOther ? `<input type="text" class="income-other-name" placeholder="اكتب اسم الزبون" value="${row.name}">` : ''}
         </div>
       `;
     }).join('');

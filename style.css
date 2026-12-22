@@ -220,21 +220,24 @@
 
   /** ---------------- زر "اختر الزبون" (يفتح نافذة البحث) ---------------- */
   .income-customer-btn {
+    display: block;
+    width: 100%;
+    margin-bottom: 5px;
     text-align: right;
-    background: rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.65);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     border: 1.5px solid var(--glass-border);
-    border-radius: 12px;
-    padding: 14px;
+    border-radius: 10px;
+    padding: 7px 11px;
     font-family: 'Cairo', sans-serif;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 600;
+    line-height: 1.35;
     color: var(--black);
     cursor: pointer;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   .income-customer-btn-empty {
@@ -339,39 +342,49 @@
     cursor: not-allowed;
   }
 
-  /* ---------------- كل بطاقة زبون في المداخيل (تجمع الصف الرئيسي + حقل الاسم اليدوي إن وجد) ---------------- */
+  /* ---------------- كل زبون في المداخيل: إطار خفيف بسطرين ---------------- */
   .income-entry {
-    margin-bottom: 10px;
+    background: rgba(255, 255, 255, 0.35);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 6px;
+    margin-bottom: 6px;
   }
 
-  /* ---------------- صفوف المداخيل ---------------- */
+  /* ---------------- السطر الثاني: المبلغ + د.ج + زر الحذف ---------------- */
   .income-row {
     display: flex;
-    gap: 8px;
+    gap: 7px;
     align-items: center;
     margin-bottom: 0;
   }
 
-  .income-row .income-name {
-    flex: 4;
-    margin-bottom: 0;
-    order: 2;
-  }
-
   .income-row .income-amount {
-    flex: 1.3;
+    flex: 1;
+    min-width: 0;
     margin-bottom: 0;
-    order: 1;
+    padding: 5px 11px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.65);
+    text-align: right;
   }
 
-  .income-row .row-delete {
-    order: 3;
+  .income-currency {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gray-text);
   }
 
   /* ---------------- حقل اسم الزبون اليدوي (عند اختيار "زبون آخر") ---------------- */
   .income-other-name {
-    margin-top: 8px;
-    margin-bottom: 0;
+    margin-top: 0;
+    margin-bottom: 5px;
+    padding: 7px 11px;
+    font-size: 14px;
+    border-radius: 10px;
     border-color: var(--pink-deep);
   }
 
@@ -392,6 +405,12 @@
 
   .row-delete:active {
     transform: scale(0.94);
+  }
+
+  .income-row .row-delete {
+    width: 30px;
+    height: 30px;
+    font-size: 15px;
   }
 
   /* ---------------- شريط الإجمالي ---------------- */
@@ -514,4 +533,37 @@
   .success-report-number span {
     font-weight: 700;
     color: var(--pink-deep-dark);
+  }
+
+
+  /* ============================================================
+     شاشة المداخيل فقط: بطاقة أنحف (لا تؤثر على بقية الشاشات)
+     ============================================================ */
+  #view-income .card {
+    padding: 10px 12px;
+    margin-bottom: 12px;
+  }
+
+  #view-income .card-title {
+    margin-bottom: 6px;
+  }
+
+  #view-income .btn {
+    padding: 10px;
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+
+  #view-income .card .btn {
+    margin-top: 2px;
+  }
+
+  #view-income .total-row {
+    padding-top: 8px;
+    margin-top: 4px;
+    font-size: 14px;
+  }
+
+  #view-income .total-row span:last-child {
+    font-size: 17px;
   }
